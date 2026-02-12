@@ -1,3 +1,7 @@
+from langchain.chat_models import init_chat_model
+from langchain_core.prompts import ChatPromptTemplate
+from dotenv import load_dotenv
+
 PROMPT_TEMPLATE = """
 CONTEXTO:
 {contexto}
@@ -20,10 +24,16 @@ Pergunta: "Você acha isso bom ou ruim?"
 Resposta: "Não tenho informações necessárias para responder sua pergunta."
 
 PERGUNTA DO USUÁRIO:
-{pergunta}
+{question}
 
 RESPONDA A "PERGUNTA DO USUÁRIO"
 """
 
 def search_prompt(question=None):
-    pass
+    load_dotenv()
+    groq = init_chat_model(model="llama-3.1-8b-instant", model_provider="groq")
+    template = ChatPromptTemplate([
+        ("system", PROMPT_TEMPLATE),
+        ("human", "{question}")
+    ])
+    return template | groq
